@@ -253,15 +253,15 @@ Camera::Camera(	const std::string& Ufxc_Model     ,
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 	catch(...)
 	{
 		std::ostringstream err_msg;
 		err_msg << "Error in Camera::Camera() : Unknown error" << std::endl;
-		DEB_ERROR() << err_msg;
-		THROW_HW_FATAL(ErrorType::Error) << err_msg;
+		DEB_ERROR() << err_msg.str();
+		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 
 	m_acq_thread = new AcqThread(*this);
@@ -593,7 +593,7 @@ void Camera::AcqThread::threadFunction()
                     << "\ndesc : " << ue.errors[0].desc
                     << "\norigin : " << ue.errors[0].origin
                     << std::endl;
-			DEB_ERROR() << err_msg;
+			DEB_ERROR() << err_msg.str();
 
 			//now detector is in fault
 			m_cam.setStatus(Camera::Fault, true);
@@ -624,7 +624,7 @@ void Camera::AcqThread::threadFunction()
             std::ostringstream err_msg;
             err_msg << "Failed acquisition! Received only " << m_cam.m_acq_frame_nb << " image(s). Stopped by user="
 				<< (stopped_by_user?"True":"False") << ", acquisition ok=" << (acquisition_ok?"True":"False") << std::endl;
-            DEB_ERROR() << err_msg;
+            DEB_ERROR() << err_msg.str();
 
             //now detector is in fault
             m_cam.setStatus(Camera::Fault, true);
@@ -1112,7 +1112,7 @@ void Camera::setTrigMode(TrigMode mode)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1173,7 +1173,7 @@ void Camera::getExpTime(double& exp_time)
 		 << "\ndesc : "   << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 	DEB_RETURN() << DEB_VAR1(exp_time);
@@ -1207,7 +1207,7 @@ void Camera::setExpTime(double exp_time)
 		     << "\ndesc : "   << ue.errors[0].desc
 		     << "\norigin : " << ue.errors[0].origin
 		     << std::endl;
-		    DEB_ERROR() << err_msg;
+		    DEB_ERROR() << err_msg.str();
 		    THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	    }
     }
@@ -1247,7 +1247,7 @@ void Camera::setLatTime(double lat_time)
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1274,7 +1274,7 @@ void Camera::getLatTime(double& lat_time)
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1300,7 +1300,7 @@ void Camera::getExposureTimeRange(double& min_expo, double& max_expo) const
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1327,7 +1327,7 @@ void Camera::getLatTimeRange(double& min_lat, double& max_lat) const
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1356,7 +1356,7 @@ void Camera::getCorrectLatTime(double& lat_time) const
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1384,7 +1384,7 @@ void Camera::getCorrectExposureTime(double& exp_time) const
                 << "\ndesc : "   << ue.errors[0].desc
                 << "\norigin : " << ue.errors[0].origin
                 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1444,7 +1444,7 @@ void Camera::setNbFrames(int nb_frames)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1479,7 +1479,7 @@ void Camera::getNbFrames(int& nb_frames)
 		 << "\ndesc : "   << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1511,7 +1511,7 @@ void Camera::get_lib_version(std::string & version)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1535,7 +1535,7 @@ void Camera::get_firmware_version(std::string & version)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1559,7 +1559,7 @@ void Camera::get_detector_temperature(unsigned long& temp)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1583,7 +1583,7 @@ void Camera::set_threshold_Low(size_t index, float thr)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1607,7 +1607,7 @@ void Camera::get_threshold_Low(size_t index, unsigned long& thr)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1631,7 +1631,7 @@ void Camera::set_threshold_High(size_t index, float thr)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1655,7 +1655,7 @@ void Camera::get_threshold_High(size_t index, unsigned long& thr)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1679,7 +1679,7 @@ void Camera::set_detector_config_file(const std::string& file_name)
 		 << "\ndesc : " << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 }
@@ -1711,18 +1711,17 @@ void Camera::SetHardwareRegisters(ufxclib::EnumDetectorType sdk_detector_type)
 	m_acquisition_registers[ufxclib::ACQ_CONF_KEY_ACQ_WAIT_TIME] = "FMC.ACQ_WAIT_TIME";
 	m_acquisition_registers[ufxclib::ACQ_CONF_KEY_ACQ_NIMG] = "FMC.ACQ_NIMG";
 	m_acquisition_registers[ufxclib::ACQ_CONF_KEY_ACQ_NTRIG] = "FMC.ACQ_NTRIG";
-	m_acquisition_registers[ufxclib::ACQ_CONF_KEY_SFP_SOFT_RESET] = "SFP.SOFT_RESET";
+	m_acquisition_registers[ufxclib::ACQ_CONF_KEY_FMC_SOFT_RESET] = "FMC.SOFT_RESET";
 	if( sdk_detector_type==ufxclib::DETECTOR_U8DEM )
 	{
 		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_START_ACQ] = "FMC.STARTACQ";
 		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_ABORT_ACQ] = "FMC.ABORTACQ";
-		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_FMC_SOFT_RESET] = "UFXSTATUS.SOFT_RESET";
 	}
 	else
 	{
 		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_START_ACQ] = "FMC.StartAcq";
 		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_ABORT_ACQ] = "FMC.AbortAcq";
-		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_FMC_SOFT_RESET] = "FMC.SOFT_RESET";
+		m_acquisition_registers[ufxclib::ACQ_CONF_KEY_SFP_SOFT_RESET] = "SFP.SOFT_RESET";
 	}
 
 	m_detector_registers[ufxclib::EnumDetectorConfigKey::GLB_POL] = "FMC.GLB_POL";
@@ -1786,28 +1785,26 @@ void Camera::SetHardwareRegisters(ufxclib::EnumDetectorType sdk_detector_type)
 		m_detector_registers[ufxclib::EnumDetectorConfigKey::PIXCONF_COL_95_64_B] = "FMC.PIXCONF_COL_95_64_B";
 		m_detector_registers[ufxclib::EnumDetectorConfigKey::PIXCONF_COL_127_96_B] = "FMC.PIXCONF_COL_127_96_B";
 	}
-	m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_PICO] = "SLOW.TEMP_DAQ_PICO";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_SFP] = "SLOW.TEMP_DAQ_SFP";
 	m_monitor_registers[ufxclib::EnumMonitoringKey::FW_DELAY] = "FMC.FW_DELAY";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_PSU] = "SLOW.TEMP_DAQ_PSU";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DET] = "SLOW.TEMP_DET";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_P_HV_CURRENT] = "SLOW.ALIM_DET_P_HV_CURRENT";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_P_HV_CHIP] = "SLOW.ALIM_DET_P_HV_CHIP";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_CORE] = "SLOW.ALIM_DET_1V2_CORE";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_0V8_VDDM] = "SLOW.ALIM_DET_0V8_VDDM";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_DISC_A] = "SLOW.ALIM_DET_1V2_DISC_A";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_DISC_B] = "SLOW.ALIM_DET_1V2_DISC_B";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_VDDA_A] = "SLOW.ALIM_DET_1V2_VDDA_A";
-	m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_VDDA_B] = "SLOW.ALIM_DET_1V2_VDDA_B";
 	if( sdk_detector_type==ufxclib::DETECTOR_U8DEM )
 	{
 		m_monitor_registers[ufxclib::EnumMonitoringKey::DETECTOR_STATUS] = "UFXSTATUS.DETECTOR_STATUS";
-		m_monitor_registers[ufxclib::EnumMonitoringKey::EN_PIXCONF_SCANDELAY_SFP] = "FMC.EN_PIXCONF_SFP";
-		m_monitor_registers[ufxclib::EnumMonitoringKey::DELAY_SCAN] = "FMC.Delay_scan";
-		m_monitor_registers[ufxclib::EnumMonitoringKey::ABORT_DELAY] = "FMC.ABORTACQ";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::EN_PIXCONF_SFP] = "FMC.EN_PIXCONF_SFP";
 	}
 	else
 	{
+		m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_PICO] = "SLOW.TEMP_DAQ_PICO";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_SFP] = "SLOW.TEMP_DAQ_SFP";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DAQ_PSU] = "SLOW.TEMP_DAQ_PSU";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::TEMP_DET] = "SLOW.TEMP_DET";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_P_HV_CURRENT] = "SLOW.ALIM_DET_P_HV_CURRENT";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_P_HV_CHIP] = "SLOW.ALIM_DET_P_HV_CHIP";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_CORE] = "SLOW.ALIM_DET_1V2_CORE";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_0V8_VDDM] = "SLOW.ALIM_DET_0V8_VDDM";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_DISC_A] = "SLOW.ALIM_DET_1V2_DISC_A";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_DISC_B] = "SLOW.ALIM_DET_1V2_DISC_B";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_VDDA_A] = "SLOW.ALIM_DET_1V2_VDDA_A";
+		m_monitor_registers[ufxclib::EnumMonitoringKey::ALIM_DET_1V2_VDDA_B] = "SLOW.ALIM_DET_1V2_VDDA_B";
 		m_monitor_registers[ufxclib::EnumMonitoringKey::DETECTOR_STATUS] = "FMC.DETECTOR_STATUS";
 		m_monitor_registers[ufxclib::EnumMonitoringKey::EN_PIXCONF_SCANDELAY_SFP] = "FMC.EN_PIXCONF_SCANDELAY_SFP";
 		m_monitor_registers[ufxclib::EnumMonitoringKey::DELAY_SCAN] = "FMC.Delay_scan";
@@ -1885,7 +1882,7 @@ void Camera::computePumpProbeNbFrames(double in_exposure)
 		 << "\ndesc : "   << ue.errors[0].desc
 		 << "\norigin : " << ue.errors[0].origin
 		 << std::endl;
-		DEB_ERROR() << err_msg;
+		DEB_ERROR() << err_msg.str();
 		THROW_HW_FATAL(ErrorType::Error) << err_msg.str();
 	}
 
